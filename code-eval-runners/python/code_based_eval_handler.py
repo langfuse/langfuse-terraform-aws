@@ -132,6 +132,9 @@ def handler(event, context):
 
     namespace = {
         "EvaluationContext": EvaluationContext,
+        "ObservationContext": ObservationContext,
+        "ExperimentContext": ExperimentContext,
+        "TraceContext": TraceContext,
         "EvaluationResult": EvaluationResult,
         "Score": Score,
         "ToolCall": ToolCall,
