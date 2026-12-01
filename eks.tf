@@ -131,6 +131,8 @@ resource "aws_eks_addon" "coredns" {
 # accept a computeType setting. The kube-system Fargate profile selects on the
 # namespace alone, so it already matches the metrics-server pods.
 resource "aws_eks_addon" "metrics_server" {
+  count = var.enable_metrics_server ? 1 : 0
+
   cluster_name = aws_eks_cluster.langfuse.name
   addon_name   = "metrics-server"
 
