@@ -122,6 +122,33 @@ resource "aws_eks_addon" "coredns" {
   }
 }
 
+# EKS does not install Kubernetes Metrics Server by default. Installing it as a
+# managed EKS community add-on provides the metrics.k8s.io API used for cluster
+# resource metrics and autoscaling.
+#
+# Unlike CoreDNS, the metrics-server add-on is pre-configured for Fargate (it
+# listens on port 10251 rather than Fargate's reserved port 10250) and does not
+# accept a computeType setting. The kube-system Fargate profile selects on the
+# namespace alone, so it already matches the metrics-server pods.
+resource "aws_eks_addon" "metrics_server" {
+  cluster_name = aws_eks_cluster.langfuse.name
+  addon_name   = "metrics-server"
+
+  resolve_conflicts_on_create = "OVERWRITE"
+  resolve_conflicts_on_update = "OVERWRITE"
+
+  # The add-on only reaches ACTIVE once its pods schedule, which needs the
+  # kube-system Fargate profile and working cluster DNS first.
+  depends_on = [
+    aws_eks_fargate_profile.namespaces,
+    aws_eks_addon.coredns,
+  ]
+
+  tags = {
+    Name = "${local.tag_name} Metrics Server"
+  }
+}
+
 resource "aws_security_group" "eks" {
   name        = "${var.name}-eks"
   description = "Security group for Langfuse EKS cluster"
