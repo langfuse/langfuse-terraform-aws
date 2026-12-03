@@ -346,6 +346,7 @@ resource "helm_release" "langfuse" {
     aws_iam_role_policy.langfuse_agent_sandbox,
     aws_iam_role_policy.langfuse_ai_features_bedrock,
     aws_eks_fargate_profile.namespaces,
+    aws_eks_addon.metrics_server,
     kubernetes_persistent_volume.clickhouse_data,
     kubernetes_persistent_volume.clickhouse_keeper,
     kubernetes_service_account.aws_load_balancer_controller,

@@ -92,6 +92,12 @@ variable "kubernetes_version" {
   default     = "1.36"
 }
 
+variable "enable_metrics_server" {
+  description = "Install the EKS metrics-server community add-on to expose the metrics.k8s.io API for cluster resource metrics and autoscaling."
+  type        = bool
+  default     = false
+}
+
 variable "use_encryption_key" {
   description = "Whether to use an Encryption key for LLM API credential and integration credential store"
   type        = bool
