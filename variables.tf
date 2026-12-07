@@ -195,7 +195,7 @@ variable "use_single_nat_gateway" {
 variable "langfuse_helm_chart_version" {
   description = "Version of the Langfuse Helm chart to deploy. The AI features need 2.1.0 or newer, which is where langfuse.aiFeatures.* was added. The AI gateway needs >= 2.3 (written without a patch component so update-langfuse-versions.yml does not rewrite the floor), which wires Redis for spend limits into langfuse.gateway.*."
   type        = string
-  default     = "2.3.0"
+  default     = "2.3.2"
 
   validation {
     # try() keeps a non-semver tag working: a deliberate custom build is left
@@ -221,9 +221,9 @@ variable "langfuse_helm_chart_version" {
 }
 
 variable "app_version" {
-  description = "Langfuse application version (Docker image tag) to deploy, e.g. \"4.88.0\". Defaults to the latest Langfuse release at the time this module version was published. The AI features require >= 4.25. That floor is written without a patch component on purpose, so update-langfuse-versions.yml cannot rewrite it when it moves this default. See https://github.com/langfuse/langfuse/releases."
+  description = "Langfuse application version (Docker image tag) to deploy, e.g. \"4.94.0\". Defaults to the latest Langfuse release at the time this module version was published. The AI features require >= 4.25. That floor is written without a patch component on purpose, so update-langfuse-versions.yml cannot rewrite it when it moves this default. See https://github.com/langfuse/langfuse/releases."
   type        = string
-  default     = "4.88.0"
+  default     = "4.94.0"
 }
 
 variable "helm_release_timeout" {
