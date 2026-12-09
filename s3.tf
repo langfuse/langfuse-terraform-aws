@@ -55,6 +55,27 @@ resource "aws_s3_bucket_lifecycle_configuration" "langfuse" {
       storage_class = "GLACIER_IR"
     }
   }
+
+  dynamic "rule" {
+    for_each = var.s3_expiration_rules
+
+    content {
+      id     = rule.value.id
+      status = "Enabled"
+
+      filter {
+        prefix = rule.value.prefix
+      }
+
+      expiration {
+        days = rule.value.days
+      }
+
+      noncurrent_version_expiration {
+        noncurrent_days = rule.value.noncurrent_days
+      }
+    }
+  }
 }
 
 # Create IRSA role for Langfuse service account

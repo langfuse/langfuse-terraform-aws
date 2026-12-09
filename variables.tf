@@ -663,3 +663,19 @@ variable "additional_env" {
     error_message = "Each environment variable must have either 'value' or 'valueFrom' specified, but not both."
   }
 }
+
+variable "s3_expiration_rules" {
+  description = "Lifecycle rules that delete the bucket's objects under a prefix `days` after their creation, and their noncurrent versions `noncurrent_days` after they became noncurrent. They apply next to the storage class transitions; an expiration wins over a transition."
+  type = list(object({
+    id              = string
+    prefix          = string
+    days            = number
+    noncurrent_days = optional(number, 1)
+  }))
+  default = []
+
+  validation {
+    condition     = alltrue([for rule in var.s3_expiration_rules : rule.prefix != "" && rule.days >= 1 && rule.noncurrent_days >= 1])
+    error_message = "Each S3 expiration rule needs a non-empty prefix, and days and noncurrent_days of at least 1."
+  }
+}
